@@ -301,7 +301,7 @@
         <p class="section-desc" style="font-size:18px">Тест пройдено, відповіді надіслано.</p>
         <div id="doneResult" hidden>
           <div class="facts" style="margin:24px 0">
-            <div class="fact"><b id="rTotal"></b><span>підсумкова оцінка</span></div>
+            <div class="fact"><b id="rTotal"></b><span id="rTotalNote">підсумкова оцінка зі 100</span></div>
           </div>
           <div id="rWrongBox" hidden>
             <h3 style="margin:24px 0 8px">Питання, на які відповідь неправильна або обрано «Не знаю»</h3>
@@ -518,7 +518,8 @@ $('testView').addEventListener('submit', async e => {
     }
     $('doneName').textContent = payload.firstName;
     if (res && typeof res.score === 'number') {
-      $('rTotal').textContent = res.score + ' з ' + res.max;
+      $('rTotal').textContent = Math.round(res.score / res.max * 100) + ' з 100';
+      $('rTotalNote').textContent = 'підсумкова оцінка · ' + res.score + ' з ' + res.max + ' правильних відповідей';
       const Q = {}; STEPS.forEach(st => st.items.forEach(q => { Q[q.id] = q; }));
       const w = (res.wrong || []).filter(x => Q[x.id]);
       $('rWrong').innerHTML = w.map(x => {
